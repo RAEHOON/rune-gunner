@@ -1,0 +1,10 @@
+const out = {};
+await tapSel('#btnShop'); await sleep(600);
+out.shop1 = (await look()).modal; await shot('p_shop1');
+out.tabs = await ev('[...document.querySelectorAll(".tabs button, .tabs [data-a]")].map(b=>b.dataset.a+":"+(b.dataset.t||b.dataset.v||"")+":"+b.innerText)');
+await tapSel('.tabs button', 1); await sleep(600);
+out.shop2 = (await look()).modal; await shot('p_shop2');
+await tapSel('[data-a=close]'); await sleep(400);
+await tapSel('#btnPlay'); await sleep(3500);
+out.battle = await look(); await shot('p_battle0');
+return out;

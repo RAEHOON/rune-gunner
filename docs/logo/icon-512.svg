@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>룬빨 마법사 아이콘</title>
+<defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#263466"/><stop offset="1" stop-color="#0E1220"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#FFD84A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD84A" stop-opacity="0"/></radialGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(77 80) scale(1.4)">
+<circle cx="178" cy="78" r="110" fill="url(#gl)"/>
+<path fill="#F2ECFF" d="M62 178 L78 194 L150 122 L134 106 Z"/>
+<path fill="#8B6CF0" d="M30 210 L46 226 L78 194 L62 178 Z"/>
+<path fill="#FFD84A" d="M178 18 L194 62 L238 78 L194 94 L178 138 L162 94 L118 78 L162 62 Z"/>
+<path fill="#FFF7D6" d="M178 52 L185 71 L204 78 L185 85 L178 104 L171 85 L152 78 L171 71 Z"/>
+<path fill="#7FE0FF" d="M78 58 L84 76 L102 82 L84 88 L78 106 L72 88 L54 82 L72 76 Z"/>
+<path fill="#FFD84A" d="M206 152 L211 167 L226 172 L211 177 L206 192 L201 177 L186 172 L201 167 Z"/>
+</g></svg>

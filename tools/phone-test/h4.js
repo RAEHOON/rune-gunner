@@ -1,0 +1,1 @@
+return { lang: await ev('I18N.lang'), title: await ev('document.title'), play: await ev('document.querySelector("#btnPlay").innerText'), modal: (await look()).modal, gold: await ev('JSON.parse(localStorage.getItem("rg_save_v1")).gold') };

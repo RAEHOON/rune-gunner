@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>룬빨 마법사</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ───────── 홈 ───────── -->
+  <div id="home" class="screen">
+    <div class="gemBar"><span id="coinIc"></span><b id="homeGold">0</b><span style="margin-left:8px">💎</span><b id="homeGems">0</b></div>
+    <div class="logo">
+      <canvas id="logoArt" width="528" height="264"></canvas>
+      <h1>룬빨 마법사</h1>
+      <p>세 갈래 길을 지켜라 · 룬석에 운을 새겨라</p>
+      <button id="btnHero"></button>
+    </div>
+    <div class="stagePick">
+      <button id="stPrev" class="mini">◀</button>
+      <div><b id="stName">스테이지 1</b><small id="stInfo"></small></div>
+      <button id="stNext" class="mini">▶</button>
+    </div>
+    <div id="trialPick" class="trialPick hidden"><button id="trPrev" class="mini">−</button><span id="trName"></span><button id="trNext" class="mini">+</button></div>
+    <button id="btnPlay" class="big gold">출격</button>
+    <div class="homeRow">
+      <button id="btnUpgrade" class="tile"><i>⚔️</i><span>업그레이드</span></button>
+      <button id="btnShop" class="tile"><i>🛒</i><span>상점</span></button>
+      <button id="btnDailyRun" class="tile"><i>📜</i><span>오늘의 도전</span></button>
+      <button id="btnDaily" class="tile"><i>🎁</i><span>출석</span></button>
+    </div>
+    <div class="homeFoot">
+      <button id="btnSound" class="link">🔊 효과음 켜짐</button>
+      <button id="btnMusic" class="link">🎵 음악 켜짐</button>
+      <button id="btnHelp" class="link">❔ 게임 방법</button>
+      <button id="btnLang" class="link">🌐 Language</button>
+    </div>
+  </div>
+
+  <!-- ───────── 전투 ───────── -->
+  <div id="game" class="screen hidden">
+    <div id="hud">
+      <div class="hudCell"><small id="hWaveLabel">웨이브</small><b id="hWave">1/20</b></div>
+      <div class="hudCell wide">
+        <small id="hHpLabel">가장 약한 문</small>
+        <div class="bar"><div id="hHp"></div></div>
+      </div>
+      <div class="hudCell"><small>처치</small><b id="hKills">0</b></div>
+      <button id="btnPause" class="hudBtn">Ⅱ</button>
+    </div>
+    <canvas id="field"></canvas>
+    <div id="banner"></div>
+    <!-- 룬석 판: 룬석 세 개에 강화가 새겨진다. 판 어디를 끌어도 마법사가 움직인다 -->
+    <div id="panel">
+      <div id="chips"></div>
+      <div class="gaugeRow">
+        <div class="bar gauge"><div id="hGauge"></div></div>
+        <span class="pips">📌<b id="hHold">●○○</b></span>
+        <span class="pips luck">더블 확정<b id="hPity">○○○○</b></span>
+      </div>
+      <div class="reels">
+        <div class="reel" data-i="0"><img class="sym" alt=""><u></u><em>📌 고정</em></div>
+        <div class="reel" data-i="1"><img class="sym" alt=""><u></u><em>📌 고정</em></div>
+        <div class="reel" data-i="2"><img class="sym" alt=""><u></u><em>📌 고정</em></div>
+      </div>
+      <button id="btnSpin" class="big gold">
+        <span class="charges" id="hCharges"><i></i><i></i><i></i></span>
+        <span class="lbl">룬 강화</span>
+        <b id="ocBadge" class="hidden">+1</b>
+      </button>
+      <div class="panelFoot">
+        <span id="hint"></span>
+        <button id="btnAuto" class="link">자동 꺼짐</button>
+        <button id="btnOdds" class="link">확률표</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────── 창 ───────── -->
+  <div id="modal" class="hidden"><div id="modalCard"></div></div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script src="i18n.js"></script>
+<script src="sprites.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

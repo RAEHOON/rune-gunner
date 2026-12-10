@@ -1,0 +1,17 @@
+const out = {};
+const sv = () => ev('(()=>{const k=Object.keys(localStorage)[0];const s=JSON.parse(localStorage.getItem(k));return JSON.stringify({gold:s.gold,gems:s.gems,heroes:s.heroes,hero:s.hero,heroLv:s.heroLv,goldBoost:s.goldBoost})})()');
+const mb = () => ev('[...document.querySelectorAll("#modal [data-a]")].map(b=>b.dataset.a+":"+b.innerText.replace(/\s+/g," ").slice(0,16)+(b.disabled?"(X)":""))');
+await tapSel('[data-a=home]'); await sleep(800);
+await tapSel('#btnHero'); await sleep(600);
+await tapSel('#modal [data-a=buyHero]', 0); await sleep(700); out.buyGuardGold = await sv(); out.toast1 = (await look()).toast;
+out.m1 = await mb();
+await tapSel('#modal [data-a=buyHero]', 1); await sleep(700); out.buyPyroGem = await sv(); 
+out.m2 = await mb();
+await tapSel('#modal [data-a=lvHero]', 0); await sleep(600); out.lvGold = await sv();
+await tapSel('#modal [data-a=lvHero]', 1); await sleep(600); out.lvGem = await sv();
+await tapSel('#modal [data-a=sel]', 1); await sleep(600); out.sel = await sv(); out.m3 = await mb();
+await shot('q_hero');
+await tapSel('#modal [data-a=close]'); await sleep(500);
+out.homeHero = await ev('document.querySelector("#btnHero").innerText');
+await tapSel('#btnShop'); await sleep(600); out.shopBtns = await mb();
+return out;
